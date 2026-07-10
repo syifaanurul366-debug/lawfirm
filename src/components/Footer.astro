@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo-icon.png';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand">
+          <div class="logo-pill"><Image src={logo} alt="Logo Adhyaksa & Mitra" width={46} height={46} /></div>
+          <div class="brand-text">
+            <span class="name">Adhyaksa &amp; Mitra</span>
+            <span class="sub">Advokat &amp; Konsultan Hukum</span>
+          </div>
+        </a>
+        <p>Mitra hukum tepercaya bagi individu dan korporasi, dibangun di atas integritas, keunggulan, dan dedikasi.</p>
+      </div>
+      <div>
+        <h5>Navigasi</h5>
+        <ul>
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/about">Tentang</a></li>
+          <li><a href="/practice-areas">Bidang Hukum</a></li>
+          <li><a href="/team">Tim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Layanan</h5>
+        <ul>
+          <li><a href="/practice-areas">Hukum Pidana</a></li>
+          <li><a href="/practice-areas">Hukum Perdata</a></li>
+          <li><a href="/practice-areas">Hukum Korporasi</a></li>
+          <li><a href="/practice-areas">Litigasi &amp; Arbitrase</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Kontak</h5>
+        <ul>
+          <li><a href="/contact">Jadwalkan Konsultasi</a></li>
+          <li><a href="mailto:kontak@adhyaksamitra.co.id">kontak@adhyaksamitra.co.id</a></li>
+          <li><a href="tel:+622155550123">+62 21 5555 0123</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} Adhyaksa &amp; Mitra. Seluruh hak cipta dilindungi.</span>
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4.5a2.5 2.5 0 0 1 5 0V17"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+        <a href="mailto:kontak@adhyaksamitra.co.id" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer{background:var(--ink);color:#C9C4E6;padding:64px 0 28px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .logo-pill{
+    width:46px;height:46px;
+    border-radius:14px;
+    background:radial-gradient(circle at 30% 20%, #ffffff 0%, #efeaff 55%, #d9cfff 100%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-indigo);
+    padding:6px;
+    flex-shrink:0;
+  }
+  .logo-pill :global(img){width:100%;height:100%;object-fit:contain;}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1;}
+  .brand-text .name{font-weight:800;font-size:16.5px;color:#fff;}
+  .brand-text .sub{
+    font-weight:500;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--violet-light);margin-top:2px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:44px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand p{font-size:13.5px;line-height:1.7;color:#9C96C4;margin:16px 0 0;max-width:280px;}
+  footer h5{
+    font-size:12.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+    color:#fff;margin:0 0 18px;
+  }
+  footer ul li{margin-bottom:12px;}
+  footer ul li a{font-size:13.5px;color:#9C96C4;transition:color .2s ease;}
+  footer ul li a:hover{color:#fff;}
+  .footer-bottom{
+    padding-top:26px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12.5px;color:#7C76A3;flex-wrap:wrap;gap:12px;
+  }
+  .socials{display:flex;gap:10px;}
+  .socials a{
+    width:36px;height:36px;border-radius:10px;
+    background:rgba(255,255,255,0.06);
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .socials a svg{width:16px;height:16px;stroke:#C9C4E6;}
+
+  @media (max-width: 980px){
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width: 620px){
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>

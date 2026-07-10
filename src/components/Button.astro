@@ -1,0 +1,16 @@
+---
+// Reusable CTA button. Renders an <a> since every button on this site
+// navigates somewhere (a page or a mailto/tel link).
+interface Props {
+  href: string;
+  variant?: 'primary' | 'ghost' | 'dark';
+  class?: string;
+}
+
+const { href, variant = 'primary', class: className = '' } = Astro.props;
+const variantClass = variant === 'primary' ? 'cta-primary' : variant === 'ghost' ? 'cta-ghost' : 'cta-dark';
+---
+
+<a href={href} class:list={['cta-btn', variantClass, className]}>
+  <slot />
+</a>

@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import logo from '../assets/images/logo-full.png';
+
+const navItems = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Tentang', href: '/about' },
+  { label: 'Bidang Hukum', href: '/practice-areas' },
+  { label: 'Tim', href: '/team' },
+  { label: 'Kontak', href: '/contact' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <Image class="logo-img" src={logo} alt="Logo Adhyaksa & Mitra" width={100} height={100} />
+      <div class="brand-text">
+        <span class="name">Adhyaksa &amp; Mitra</span>
+        <span class="sub">Advokat &amp; Konsultan Hukum</span>
+      </div>
+    </a>
+
+    <nav class="main-nav">
+      <ul>
+        {navItems.map((item) => (
+          <li>
+            <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="cta-row-header">
+      <Button href="/contact">Konsultasi Gratis</Button>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false"><span></span></button>
+  </div>
+
+  <div id="mobileNav" class="mobile-nav">
+    <ul>
+      {navItems.map((item) => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+      <li><Button href="/contact" class="mobile-cta">Konsultasi Gratis</Button></li>
+    </ul>
+  </div>
+</header>
+
+<style>
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    padding:22px 0;
+    transition:padding .35s ease, background .35s ease, box-shadow .35s ease;
+  }
+  header .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+  }
+  header.scrolled{
+    padding:12px 0;
+    background:rgba(21,15,53,0.86);
+    backdrop-filter:blur(14px);
+    box-shadow:0 12px 30px -18px rgba(20,15,50,0.6);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand :global(.logo-img){
+    height:48px;
+    width:auto;
+    flex-shrink:0;
+    object-fit:contain;
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.1;}
+  .brand-text .name{
+    font-weight:800;
+    font-size:16.5px;
+    letter-spacing:0.01em;
+    color:#fff;
+  }
+  .brand-text .sub{
+    font-weight:500;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--violet-light);
+    margin-top:2px;
+  }
+
+  nav.main-nav ul{
+    display:flex;
+    gap:34px;
+  }
+  nav.main-nav a{
+    color:#EDEAFB;
+    font-size:14.5px;
+    font-weight:500;
+    opacity:0.85;
+    transition:opacity .25s ease;
+  }
+  nav.main-nav a:hover, nav.main-nav a[aria-current="page"]{opacity:1;}
+
+  .nav-toggle{
+    display:none;
+    width:42px;height:42px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    align-items:center;justify-content:center;
+    cursor:pointer;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:"";
+    display:block;
+    width:18px;height:2px;
+    background:#fff;
+    position:relative;
+    transition:.25s ease;
+  }
+  .nav-toggle span::before{position:absolute;top:-6px;width:18px;}
+  .nav-toggle span::after{position:absolute;top:6px;width:18px;}
+
+  .mobile-nav{
+    display:none;
+    background:rgba(21,15,53,0.98);
+    backdrop-filter:blur(14px);
+    padding:18px 20px 26px;
+  }
+  .mobile-nav.open{display:block;}
+  .mobile-nav ul{display:flex;flex-direction:column;gap:16px;}
+  .mobile-nav a{color:#fff;font-weight:600;font-size:15px;}
+  .mobile-nav :global(.mobile-cta){justify-content:center;width:100%;}
+
+  @media (max-width: 980px){
+    nav.main-nav{display:none;}
+    .cta-row-header{display:none;}
+    .nav-toggle{display:flex;}
+  }
+</style>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  const navToggle = document.getElementById('navToggle');
+  const mobileNav = document.getElementById('mobileNav');
+
+  if (header) {
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 30);
+    });
+  }
+
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileNav.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => mobileNav.classList.remove('open'));
+    });
+  }
+</script>

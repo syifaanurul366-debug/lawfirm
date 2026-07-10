@@ -1,0 +1,106 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import LawyerCard from '../components/LawyerCard.astro';
+
+// Local imports so Astro's <Image /> component can process these placeholders.
+// Swap these files in /src/assets/images/team/ with real portraits later —
+// the rest of the page needs no changes.
+import rizkiphoto from '../assets/images/team/user1.jpeg';
+import mahfudzPhoto from '../assets/images/team/user2.jpeg';
+import agiPhoto from '../assets/images/team/user3.jpeg';
+import asifaPhoto from '../assets/images/team/user4.jpeg';
+import shiraPhoto from '../assets/images/team/user5.jpeg';
+import najwaPhoto from '../assets/images/team/user6.jpeg';
+import falahPhoto from '../assets/images/team/user7.jpeg';
+
+const team = [
+  {
+    name: 'Rizki Mulyana',
+    role: 'Founding Partner · Hukum Korporasi',
+    bio: 'Lebih dari 18 tahun menangani transaksi korporasi dan restrukturisasi bisnis.',
+    photo: rizkiphoto,
+  },
+  {
+    name: 'Mahfudz Mujtahid Mubarok',
+    role: 'Senior Partner · Litigasi & Arbitrase',
+    bio: 'Spesialis penyelesaian sengketa kompleks di forum litigasi dan arbitrase.',
+    photo: mahfudzPhoto,
+  },
+  {
+    name: 'Agi Ginanjar',
+    role: 'Partner · Hukum Pidana',
+    bio: 'Berpengalaman mendampingi klien pada perkara pidana khusus dan umum.',
+    photo: agiPhoto,
+  },
+  {
+    name: 'Asifa Nurul Fadilla',
+    role: 'Partner · Kekayaan Intelektual',
+    bio: 'Menangani pendaftaran dan perlindungan merek untuk klien lokal dan asing.',
+    photo: asifaPhoto,
+  },
+  {
+    name: 'Shira Putri Nataniela',
+    role: 'Senior Partner · Litigasi & Arbitrase',
+    bio: 'Spesialis penyelesaian sengketa kompleks di forum litigasi dan arbitrase.',
+    photo: shiraPhoto,
+  },
+  {
+    name: 'Najwa Naila Rahma Kamil',
+    role: 'Partner · Hukum Pidana',
+    bio: 'Berpengalaman mendampingi klien pada perkara pidana khusus dan umum.',
+    photo: najwaPhoto,
+  },
+  {
+    name: 'Falah Haikal Abdillah',
+    role: 'Partner · Kekayaan Intelektual',
+    bio: 'Menangani pendaftaran dan perlindungan merek untuk klien lokal dan asing.',
+    photo: falahPhoto,
+  },
+];
+---
+
+<MainLayout title="Tim Kami" description="Tim pengacara Adhyaksa & Mitra — multidisiplin dengan rekam jejak lintas industri.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot">⚖</span> Tim Kami</span>
+      <h1>Pengacara di Balik <em>Setiap Perkara</em>.</h1>
+      <p class="lead">Tim multidisiplin dengan rekam jejak lintas industri. Foto profil profesional akan segera menyusul — berikut placeholder sementara.</p>
+    </div>
+  </section>
+
+  <section class="team">
+    <div class="wrap">
+      <div class="team-grid">
+        {team.map((member) => (
+          <LawyerCard name={member.name} role={member.role} bio={member.bio} photo={member.photo} />
+        ))}
+      </div>
+      <!-- <p class="note reveal">Placeholder foto di atas dihasilkan otomatis dan akan diganti begitu foto profesional tim tersedia — cukup letakkan file baru di <code>src/assets/images/team/</code> dan perbarui import di halaman ini.</p> -->
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .team{background:var(--surface);}
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .note{
+    margin-top:40px;
+    font-size:13px;
+    line-height:1.6;
+    color:var(--text-muted);
+    max-width:640px;
+  }
+  .note code{
+    background:var(--lavender);
+    padding:2px 6px;
+    border-radius:6px;
+    font-size:12.5px;
+  }
+
+  @media (max-width: 980px){
+    .team-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width: 620px){
+    .team-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>

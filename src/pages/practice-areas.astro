@@ -1,0 +1,59 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PracticeCard from '../components/PracticeCard.astro';
+import Button from '../components/Button.astro';
+import { practiceAreas } from '../data/content';
+---
+
+<MainLayout title="Bidang Hukum" description="Enam bidang praktik inti Adhyaksa & Mitra, dengan tim spesialis di setiap area.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot">⚖</span> Bidang Hukum</span>
+      <h1>Layanan Hukum yang <em>Kami Tangani</em>.</h1>
+      <p class="lead">Enam bidang praktik inti dengan tim spesialis di setiap area, siap membantu Anda menavigasi persoalan hukum dengan strategi yang terukur.</p>
+    </div>
+  </section>
+
+  <section class="practice">
+    <div class="wrap">
+      <div class="practice-grid">
+        {practiceAreas.map((area) => (
+          <PracticeCard tag={area.tag} title={area.title} description={area.description} icon={area.icon} />
+        ))}
+      </div>
+
+      <div class="cta-panel reveal">
+        <div>
+          <h2 class="section-title" style="color:#fff;margin-bottom:6px;">Tidak Yakin Bidang Mana yang Anda Butuhkan?</h2>
+          <p class="section-lead" style="color:#D9D5F0;">Ceritakan situasi Anda, tim kami akan mengarahkan ke pengacara yang tepat.</p>
+        </div>
+        <Button href="/contact">Konsultasikan Perkara Anda</Button>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .practice{background:var(--lavender);}
+  .practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .cta-panel{
+    margin-top:56px;
+    background:linear-gradient(155deg,#241A5C, #4338CA 60%, #8B5CF6);
+    border-radius:var(--radius-lg);
+    padding:48px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:32px;
+    box-shadow:var(--shadow-indigo);
+    flex-wrap:wrap;
+  }
+
+  @media (max-width: 980px){
+    .practice-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width: 620px){
+    .practice-grid{grid-template-columns:1fr;}
+    .cta-panel{padding:32px 26px;flex-direction:column;text-align:center;}
+  }
+</style>

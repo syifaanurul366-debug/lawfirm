@@ -1,0 +1,43 @@
+---
+// Reusable card for a legal practice area. `icon` is raw SVG markup so
+// every card can share one consistent icon treatment (per the design brief).
+interface Props {
+  tag: string;
+  title: string;
+  description: string;
+  icon: string;
+}
+
+const { tag, title, description, icon } = Astro.props;
+---
+
+<div class="practice-card card">
+  <div class="icon" set:html={icon} />
+  <span class="tag">{tag}</span>
+  <h3>{title}</h3>
+  <p>{description}</p>
+</div>
+
+<style>
+  .practice-card{
+    padding:30px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .practice-card .icon{
+    width:52px;height:52px;
+    border-radius:14px;
+    background:linear-gradient(135deg, var(--indigo-2), var(--violet));
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;
+    box-shadow:var(--shadow-violet);
+  }
+  .practice-card .icon :global(svg){width:26px;height:26px;stroke:#fff;}
+  .practice-card h3{font-size:17.5px;font-weight:700;margin:0 0 10px;color:var(--ink);}
+  .practice-card p{font-size:14px;line-height:1.65;color:var(--text-muted);margin:0;}
+  .practice-card .tag{
+    position:absolute;top:26px;right:26px;
+    font-size:11px;font-weight:700;color:var(--indigo);
+    background:var(--lavender);padding:4px 10px;border-radius:999px;
+  }
+</style>
